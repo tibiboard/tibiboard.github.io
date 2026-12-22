@@ -181,6 +181,7 @@
   C.HIDDEN_CMD_ENABLED = true;
   /* 2026-10-12 たけろう「隠しコマンドがどんな風に出るか確かめたい」: ?debugsecret=1 で宝箱の中身を必ず隠しコマンドにする(このパソコンの中だけ。公開サイトでは効かない) */
   if(LOCAL_DEBUG_HOST && /[?&]debugsecret=1/.test(location.search)){ C.TREASURE_SECRET_P = 1; if(!(parseInt(LS.getItem('chibi_keys')||'0',10)>0)) LS.setItem('chibi_keys','1'); } /* 鍵が無ければ1本わたす */
+  /* 2026-10-22: retired rewards are never issued; saved history stays intact. 2026-10-24: お宝の振動5個(ふわっ・ぶるるん・しずく・ゆきどけ・ブレーキ)も外した */
   const SECRET_REWARDS = [
   {
     "itemId": "vibe_kodou",
@@ -335,10 +336,6 @@
     "code": "H28G7JH2"
   },
   {
-    "itemId": "vibe_shizuku",
-    "code": "E62I884E"
-  },
-  {
     "itemId": "vibe_pyon",
     "code": "B3B1I0BE"
   },
@@ -347,16 +344,8 @@
     "code": "FGCIIDAB"
   },
   {
-    "itemId": "vibe_yukidoke",
-    "code": "IB6G5GFH"
-  },
-  {
     "itemId": "vibe_ochiba",
     "code": "J500HBBC"
-  },
-  {
-    "itemId": "vibe_brake",
-    "code": "4AD90A6I"
   },
   {
     "itemId": "vibe_elevator",
@@ -373,14 +362,6 @@
   {
     "itemId": "kbskin_set",
     "code": "DHH15HBF"
-  },
-  {
-    "itemId": "vibe_fuwa",
-    "code": "63BHDA5E"
-  },
-  {
-    "itemId": "vibe_bururun",
-    "code": "0D3G65G7"
   }
 ];
   const SECRET_HISTORY_KEY = 'chibi_secret_rewards_v1';
@@ -862,6 +843,7 @@
               <div class="name">📱 ちびボードアプリの隠しコマンド ゲット!</div>
               <div class="sub" style="font-size:28px">${result.code.slice(0,4)} ${result.code.slice(4)}</div>
               <div class="sub">この番号を スクショで とってね。<br>ちびボードアプリの「金庫の番号」に 入れると ひらくよ。</div>
+              <div class="sub">※隠しコマンドは おまけ要素です。</div>
               <button class="go tweet" style="background:#e0197a;border-bottom-color:#a3105a;border-radius:999px">X で じまんする</button>
               <button class="go">とじる ▶</button>`;
             blobPromise = chibiMakeCardBlob({icon:'📱', caption:'隠しコマンドを\nみつけた!'});
