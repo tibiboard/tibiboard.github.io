@@ -1,0 +1,374 @@
+<!doctype html><html lang="ja"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="tibiboard30 の組み立て手順（はんだ付け・ファームウェアの書き込み・ケース）を写真で説明します。"><link rel="canonical" href="https://tibiboard.net/shop/ビルドガイド"><title>ビルドガイド — tibiboard30</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#fafaf8;color:#242729;font:22px/1.85 "Yu Gothic",Meiryo,sans-serif}main{max-width:1000px;margin:auto;padding:28px 30px 80px}h1{font-size:34px;margin:8px 0 18px;line-height:1.4}h2{font-size:29px;margin:48px 0 20px;padding-top:12px;border-top:2px solid #d9dedd;line-height:1.5}h3{font-size:25px;margin:30px 0 14px;line-height:1.5}p,ul,ol{margin:14px 0 22px}li{margin:8px 0}a{color:#155a75;text-underline-offset:3px}img{display:block;max-width:100%;height:auto;border-radius:8px;margin:auto}article>p>a:has(img){display:block;max-width:850px;margin:auto}p:has(em){font-size:18px;color:#535d60;margin-top:8px}em{font-style:normal}.draft-note{background:#fff3cf;padding:18px;border-left:5px solid #c38a20;font-size:19px}.critical{background:#fff0f0;border:2px solid #b12e39;padding:20px;border-radius:8px}.critical p:last-child{margin-bottom:0}.photo-pair,.parts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.photo-pair p{margin:0}.parts-grid{margin-top:18px}.parts-grid figure{margin:0;border:1px solid #d8dedd;padding:12px;border-radius:8px;background:white}.parts-grid img{width:100%;aspect-ratio:4/3;object-fit:contain}.parts-grid figcaption{font-size:18px;line-height:1.6;margin-top:10px}.parts-grid strong{font-size:20px}.optional,.parts-detail{margin:24px 0;border:1px solid #aebbbe;border-radius:8px;padding:16px 20px;background:#fff}summary{font-size:22px;font-weight:700;cursor:pointer;padding:5px 0}summary::marker{color:#155a75}.optional[open] summary{margin-bottom:20px}table{width:100%;border-collapse:collapse;font-size:20px}th,td{border:1px solid #bcc7c9;padding:12px;text-align:left;vertical-align:top}th{background:#eaf0f1}nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:18px;margin-bottom:24px}nav a{min-height:44px;display:inline-flex;align-items:center}.jump{display:block;scroll-margin-top:18px}@media(max-width:600px){body{font-size:20px}main{padding:18px 16px 50px}h1{font-size:29px}h2{font-size:25px}h3{font-size:23px}.photo-pair{grid-template-columns:1fr}.parts-grid{gap:10px}.parts-grid figure{padding:8px}.parts-grid figcaption{font-size:16px}.parts-grid strong{font-size:18px}.critical{padding:15px}.draft-note{font-size:17px}table{font-size:18px}th,td{padding:8px}.optional,.parts-detail{padding:12px}summary{font-size:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><main><nav aria-label="ガイド内の移動"><a href="index.html?in=1">◀ お店にもどる</a></nav><nav class="guide-switch" aria-label="ガイドの切り替え"><a href="ビルドガイド.html" aria-current="page">ビルドガイド</a><a href="使い方ガイド.html">使い方ガイド</a></nav><style>.guide-switch{display:flex;gap:10px;margin:0 0 24px}.guide-switch a{flex:1;justify-content:center;font-size:24px;font-weight:700;line-height:1.4;padding:12px 16px;border:1px solid #bcc7c9;border-radius:8px;text-align:center;background:#fff}.guide-switch a[aria-current="page"]{background:#eaf0f1;color:#242729;text-decoration:none}@media(max-width:600px){.guide-switch a{font-size:19px;padding:12px 8px}}</style><article><h1 id="tibiboard30">tibiboard30 ビルドガイド</h1>
+<style id="build-compact">body{font-size:18px;line-height:1.7}p,ul,ol{margin:10px 0 16px}li{margin:5px 0}h2{margin-top:34px;margin-bottom:16px}h3{margin-top:24px;margin-bottom:12px}summary{font-size:18px}table{font-size:17px}.optional,.parts-detail{margin:18px 0;padding:12px 16px}@media(max-width:600px){body{font-size:16px}summary{font-size:16px}table{font-size:16px}}</style>
+
+
+
+<p><strong>完成品の方は、<a href="使い方ガイド.html">使い方ガイド</a> から読んでください。</strong></p>
+<aside class="critical">
+<strong>ソケットに一部、癖のある仕様がございます。必ず確認してから作業に入ってください。</strong>
+</aside>
+
+<p>はんだ付けする部品は、電源スイッチ・ダイオード・ソケット・マイコン・振動モーター・電池の6つです。慣れている方は、自由に進めてください。</p>
+<p>tibiboard30には、シカクタイプとマルタイプの2つの形があります。名前にZが付くものも、シカクかマルのどちらかに分かれます。お手元のキーボードの形に合わせて、それぞれのタイプの手順を見てください。</p>
+<p>はんだ付けには、フラックスを使うことをおすすめします。</p>
+<h2 id="_1">目次</h2>
+<ul>
+<li><a href="#s1">1. 部品を確認する</a></li>
+<li><a href="#s2">2. 電源スイッチを取り付ける</a></li>
+<li><a href="#s3">3. ダイオードとソケットを取り付ける</a></li>
+<li><a href="#s4">4. マイコンを取り付ける</a></li>
+<li><a href="#s5">5. ファームウェアを書き込み、入力を確認する</a></li>
+<li><a href="#s6">6. 振動モーターを取り付ける</a></li>
+<li><a href="#s7">7. バッテリーを取り付ける</a></li>
+<li><a href="#s8">8. 他の部品を取り付ける</a></li>
+<li><a href="#trouble">困ったとき</a></li>
+</ul>
+<h2 id="_2">はじめに</h2>
+<h3 id="_3">用意するもの</h3>
+<ul>
+<li>はんだごて、はんだ</li>
+<li>ニッパー、ピンセット、ペンチ</li>
+<li>データ通信ができるUSB Type-Cケーブル</li>
+<li>USB Type-Cケーブルもう1本（左右のペアリング用。データ通信ができないケーブルでも大丈夫）</li>
+<li>棒やすり（できれば）</li>
+<li>絶縁できる物（セロハンテープなどのテープ、レジン、ボンドなど。電源スイッチの裏を、穴に触れないよう念のため覆うために使います）</li>
+<li>キースイッチとキーキャップ：セットを購入していない方は、別途ご用意ください。</li>
+</ul>
+<p>フラックス、ワイヤーストリッパー（電線の被覆をむく道具）もあると便利です。部品を挟むクリップは、お好みで使ってください。</p>
+<p><span id="s1" class="jump"></span></p>
+<h2 id="1">1. 部品を確認する</h2>
+<p><a href="guide_photos/parts_overview.webp?v=20261029-cover" target="_blank" rel="noopener"><img alt="同梱部品の全体写真" src="guide_photos/parts_overview.webp?v=20261029-cover" / width="1321" height="1191" loading="eager" decoding="async"></a></p>
+<p>振動モジュールのチップとダイオードが、あらかじめはんだ付けされている方が、<strong>左手側の基板</strong>です。</p>
+<p><a href="guide_photos/IMG_1781.webp" target="_blank" rel="noopener"><img alt="左手側の基板。振動モジュールのチップとダイオードがはんだ付け済み" src="guide_photos/IMG_1781.webp" width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<h3 id="_4">同梱部品</h3>
+<p>まず、部品がそろっているか確かめてください。足りない物があれば、ご連絡ください。</p>
+<ul>
+<li>左右の基板</li>
+<li>ホットスワップソケット 32個（予備2個を含む）</li>
+<li>ダイオード 15個（右基板の分。左基板ははんだ付け済み）</li>
+<li>マイコン：Seeed Studio XIAO nRF52840（XIAO BLE）2個、ピンヘッダー4本</li>
+<li>電源スイッチ 2個</li>
+<li>振動モーター：Vybronics VLV101040A（LRA）1個</li>
+<li>振動モーター用の電線：AWG32 2本</li>
+<li>リチウムポリマー電池 450mAh 2個</li>
+<li>ケース 2個、ボトムケース 2個、ボトムケース固定板 2枚</li>
+<li>クッション用のポロン、両面テープ、ゴム足 8個</li>
+<li>LEDの光を広げる透明カバー 2個</li>
+<li>マイコン保護カバー 2個（たぶん使いません）</li>
+</ul>
+<details class="parts-detail"><summary>部品を1つずつ写真で見る</summary><div class="parts-grid"><figure><a href="guide_photos/IMG_1654.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1654.webp" alt="左右の基板" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>左右の基板</strong><br>左のダイオードははんだ付け済みです。</figcaption></figure><figure><a href="guide_photos/IMG_1655.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1655.webp" alt="ホットスワップソケット" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ホットスワップソケット</strong><br>32個（予備2個を含む）。</figcaption></figure><figure><a href="guide_photos/IMG_1656.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1656.webp" alt="ダイオード" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ダイオード</strong><br>15個。右基板に取り付けます。</figcaption></figure><figure><a href="guide_photos/IMG_parts_mcu.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_parts_mcu.webp" alt="マイコンとピンヘッダー" width="1110" height="832" loading="lazy" decoding="async"></a><figcaption><strong>マイコンとピンヘッダー</strong><br>マイコン（XIAO nRF52840）2個、ピンヘッダー4本。カプトンテープ付きでお届けします。</figcaption></figure><figure><a href="guide_photos/IMG_1659.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1659.webp" alt="電源スイッチ" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>電源スイッチ</strong><br>2個。</figcaption></figure><figure><a href="guide_photos/IMG_1665.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1665.webp" alt="振動モーターと電線" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>振動モーターと電線</strong><br>振動モーター1個と、配線用の電線（AWG32）2本。</figcaption></figure><figure><a href="guide_photos/IMG_1666.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1666.webp" alt="リチウムポリマー電池" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>リチウムポリマー電池</strong><br>450mAh・2個。</figcaption></figure><figure><a href="guide_photos/IMG_1672.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1672.webp" alt="ケース" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ケース</strong><br>2個。プレートはネジ止め済みです。</figcaption></figure><figure><a href="guide_photos/IMG_1667.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1667.webp" alt="ボトムケース" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ボトムケース</strong><br>2個。</figcaption></figure><figure><a href="guide_photos/IMG_1671.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1671.webp" alt="ボトムケース固定板" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ボトムケース固定板</strong><br>2枚。</figcaption></figure><figure><a href="guide_photos/IMG_1670.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1670.webp" alt="ゴム足" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>ゴム足</strong><br>8個。</figcaption></figure><figure><a href="guide_photos/IMG_1668.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1668.webp" alt="クッション用ポロン" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>クッション用ポロン</strong><br></figcaption></figure><figure><a href="guide_photos/IMG_1669.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1669.webp" alt="両面テープ" width="2200" height="1650" loading="lazy" decoding="async"></a><figcaption><strong>両面テープ</strong><br></figcaption></figure><figure><a href="guide_photos/IMG_1706_detail.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1706_detail.webp" alt="LEDの光を広げる透明カバー" width="1371" height="756" loading="lazy" decoding="async"></a><figcaption><strong>LEDの光を広げる透明カバー</strong><br>2個。</figcaption></figure><figure><a href="guide_photos/IMG_1774.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1774.webp" alt="マイコン保護カバー" width="1790" height="1342" loading="lazy" decoding="async"></a><figcaption><strong>マイコン保護カバー</strong><br>2個（たぶん使いません）。</figcaption></figure></div></details>
+
+<p><span id="s2" class="jump"></span></p>
+<span id="power-switch" class="jump"></span><h2 id="2">2. 電源スイッチを取り付ける</h2>
+<p><strong>電源スイッチは熱に弱いので、2〜3秒でこてを離してください。</strong> やり直す時は、いったん冷ましてから。</p>
+<p style="color:#c62828">※ シカクタイプは4番と5番の穴と、一番上の固定用の穴3つのうち真ん中の穴を、マルタイプは固定用の穴3つを、セロハンテープを貼るか、レジンやボンドを薄く塗って、穴のまわりの金属（ランド）を覆ってください。ランドが電源スイッチの金属の部分に触れると導通して、スイッチが常にオンの状態になってしまいます。</p>
+<p style="color:#c62828">※ 電源スイッチの金属の部分を、テープで覆っておくのが簡単です。検証では導通は起きませんでしたが、念のため覆っておいてください。</p>
+<h3 id="_5">基板の番号を見て位置を合わせる</h3>
+<p><a href="guide_photos/IMG_1712.webp?v=2" target="_blank" rel="noopener"><img alt="修正版：電源スイッチのパッド1・2・3、穴4・5、上側の固定用の穴" src="guide_photos/IMG_1712.webp?v=2" / width="1831" height="1373" loading="lazy" decoding="async"></a></p>
+<p><em>四角いパッドが1・2・3、その上の2つの穴が4・5、一番上の3つの穴は固定用です。</em></p>
+<h3 class="type-head" style="font-size:1.7em;background:#e0197a;color:#fff;padding:8px 18px;border-radius:12px;margin-top:1.6em">シカクタイプ</h3>
+
+<ol>
+<li>後ろ側の足3本を、写真くらいの長さにニッパーで切りそろえます。<strong>少し長めに切ってから基板に合わせ、ちょうどいい長さに整えます（画像で確認）。</strong></li>
+<li>短くした後ろ足3本を <strong>1・2・3のパッド</strong>に、固定用の前足を一番上の固定用の穴にはんだ付けします。</li>
+<li>前足を短くカットします。</li>
+</ol>
+<div class="photo-pair">
+<p><a href="guide_photos/IMG_1708.webp" target="_blank" rel="noopener"><img alt="シカクタイプ：電源スイッチの足の長さを横から確認する写真" src="guide_photos/IMG_1708_type.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><a href="guide_photos/IMG_1709.webp" target="_blank" rel="noopener"><img alt="シカクタイプ：電源スイッチの足の形が分かる斜めの写真" src="guide_photos/IMG_1709_type.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+</div>
+<p><a href="guide_photos/IMG_1736.webp" target="_blank" rel="noopener"><img alt="シカクタイプの電源スイッチをはんだ付けした完成例" src="guide_photos/IMG_1736_type.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><em>シカクタイプのはんだ付け後。短くした足3本を1・2・3のパッドにつなぎます。</em></p>
+<p><a href="guide_photos/IMG_1742.jpeg" target="_blank" rel="noopener"><img alt="シカクタイプの電源スイッチを横から見た高さの確認写真" src="guide_photos/IMG_1742.jpeg" / width="4032" height="3024" loading="lazy" decoding="async"></a></p>
+<p><em>基板にぴったり水平に付けるのが望ましいですが、写真くらい浮いていても大丈夫です。ただし、角度を付けすぎないようにしてください。</em></p>
+<p><strong>足を切る時は、指で押さえずに、ティッシュや布で周りを軽く押さえるのがよいです。</strong> 切れ端は基板に残さず回収します。<strong>はんだで固定された部分をニッパーで切断した際は、はんだを温め直してクラック（ひび）を防ぎます。</strong></p>
+<h3 class="type-head" style="font-size:1.7em;background:#e0197a;color:#fff;padding:8px 18px;border-radius:12px;margin-top:1.6em">マルタイプ</h3>
+
+<ol>
+<li><strong>前足2本を、完全に切り落とします。</strong></li>
+<li><strong>下の写真の向きで、後ろの左側の足だけを切ります。</strong></li>
+<li>残り2本を <strong>4・5番の穴</strong>に通して、はんだ付けします。</li>
+</ol>
+<p><a href="guide_photos/IMG_1714_type.webp?v=maru" target="_blank" rel="noopener"><img alt="マルタイプ：写真の向きで左側の足を切り、残り2本を4・5番へ通す" src="guide_photos/IMG_1714_type.webp?v=maru" / width="2169" height="1627" loading="lazy" decoding="async"></a></p>
+<p><a href="guide_photos/IMG_1719_type.webp?v=maru" target="_blank" rel="noopener"><img alt="マルタイプの電源スイッチをはんだ付けした完成例" src="guide_photos/IMG_1719_type.webp?v=maru" / width="1832" height="1374" loading="lazy" decoding="async"></a></p>
+<p><em>マルタイプのはんだ付け後。残した2本を4・5番につなぎます。</em></p>
+<p><a href="guide_photos/IMG_1737.webp" target="_blank" rel="noopener"><img alt="マルタイプ：はんだ付けした電源スイッチを基板の裏から見た写真" src="guide_photos/IMG_1737.webp" / width="2104" height="1578" loading="lazy" decoding="async"></a></p>
+<p><em>裏から見たところ。</em></p>
+<h4 id="_6">ぐらつきが気になる場合</h4>
+<p>この電源スイッチは、後ろ足だけで固定すると、構造上どうしても少しぐらつきが出ます。基板をケースにはめてみて、それでもぐらつきが気になった場合は、基板との接触面に、ほんの少量のレジンや接着剤などを使って固定するとよいです。</p>
+<p><span id="s3" class="jump"></span></p>
+<h2 id="3">3. ダイオードとソケットを取り付ける</h2>
+<h3 style="color:#c62828">はんだ付け前に必ずお読みください</h3>
+
+<aside class="critical">
+<p>下の写真の位置のソケットの一方を、ペンチで軽く押さえて潰してから取り付けます。マイコンと基板を、なるべく小さいすき間に収めるための工夫です。強く潰すと金属部分が取れてしまいます。マイコンを上に重ねてみて、収まりのよい高さを見つけてください。マイコンの重ね方は、<a href="#s4">こちら（4. マイコンを取り付ける）</a>を確認してください。</p>
+<p>念のためソケットは予備を2個入れています。</p>
+</aside>
+
+<p><a href="guide_photos/IMG_1690.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1690.webp" alt="マイコンの下に重なるソケットの位置" style="max-width:62%;height:auto" width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+
+<p><a href="guide_photos/IMG_1691.webp" target="_blank" rel="noopener"><img alt="ソケットの金属部分を低くする加工の例" src="guide_photos/IMG_1691.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><a href="guide_photos/IMG_1697_note.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1697_note.webp" alt="マイコンと基板のすき間の目安(すき間は小さいほどよい・7mm台が望ましい)" style="max-width:62%;height:auto" width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<h3 id="_7">向きを確認する</h3>
+<ul>
+<li>ソケットの向きは、写真の赤ペンの印と基板のシルクを一致させると分かりやすくなります。</li>
+</ul>
+<p><a href="guide_photos/IMG_1683.webp" target="_blank" rel="noopener"><img alt="ソケットの形を見分けるポイントを赤ペンで示した写真" src="guide_photos/IMG_1683_type.webp" / width="667" height="602" loading="lazy" decoding="async"></a></p>
+<p><strong>ソケットは一部だけ、向きが逆です。赤丸の位置を見落とさないでください。</strong></p>
+<p><a href="guide_photos/IMG_1682.webp" target="_blank" rel="noopener"><img alt="ほかと向きが反転するソケットの位置を赤丸で示した写真" src="guide_photos/IMG_1682_type.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<div class="photo-pair">
+<p><a href="guide_photos/IMG_1680.webp" target="_blank" rel="noopener"><img alt="ダイオードの印を拡大した写真" src="guide_photos/IMG_1680_type.webp" / width="916" height="687" loading="lazy" decoding="async"></a>
+<em>基板のシルクの線と、ダイオードの線を合わせてはんだ付けします。</em></p>
+</div>
+<h3 id="_8">共通のはんだ付け手順</h3>
+<ol>
+<li>基板の片側のパッドだけに、予備はんだを載せます。</li>
+<li>そのはんだを溶かしながら、部品の片側を固定します。</li>
+<li><strong>向き・位置・浮きがないか、もう一度確認します。</strong></li>
+<li>反対側もはんだ付けして、付け忘れと向きをもう一度確かめます。</li>
+</ol>
+<div class="photo-pair">
+<div>
+<p><a href="guide_photos/IMG_1692.webp" target="_blank" rel="noopener"><img alt="1. 片側のパッドに予備はんだを載せる" src="guide_photos/IMG_1692_n1.webp" / width="1207" height="679" loading="lazy" decoding="async"></a></p>
+<p><em>① 予備はんだ</em></p>
+</div>
+<div>
+<p><a href="guide_photos/IMG_1693.webp" target="_blank" rel="noopener"><img alt="2. 部品の片側をはんだで固定する" src="guide_photos/IMG_1693_n2.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><em>② 片側を固定</em></p>
+</div>
+</div>
+<p><span id="s4" class="jump"></span></p>
+<span id="microcontroller" class="jump"></span><h2 id="4">4. マイコンを取り付ける</h2>
+<h3 id="4-1">4-1. まず、はんだを付けずに仮組みする</h3>
+<p>マイコンには、ソケットとショートしないよう、接触部分の周囲をカプトンテープで4〜5重に保護してお届けします。</p>
+<ol>
+<li>マイコンにピンヘッダーを、下の写真の向きではめます。
+<p><a href="guide_photos/IMG_1773.webp" target="_blank" rel="noopener"><img alt="カプトンテープで保護したマイコンにピンヘッダーを差した状態" src="guide_photos/IMG_1773.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p></li>
+<li>下の画像のように、ソケットをはさむように、基板の穴にピンを差し込みます。
+<p><a href="guide_photos/IMG_1704.webp" target="_blank" rel="noopener"><img alt="ソケットをはさむように基板の穴にピンを差し込んだ状態" src="guide_photos/IMG_1704.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p>※ マイコンのUSBの金具の部分がソケットと接触すると、その位置のキー入力ができなくなります。カプトンテープを破らないようにしてください。万が一破れた時は、同梱の保護カバーを、接着剤を一滴垂らして写真のように取り付けて使用するか、お持ちの絶縁テープを貼る、レジンを薄く塗るなどしてみてください。製作者はいつも保護カバーを使用して制作していますが、保護カバーを付けると、基板との間に多少すき間が空きます。</p>
+<p><a href="guide_photos/IMG_1658.webp" target="_blank" rel="noopener"><img alt="保護カバーを取り付けたマイコン" src="guide_photos/IMG_1658.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p></li>
+<li>横から見て、位置と高さを確かめます。<strong>まだ、はんだは付けません。</strong></li>
+</ol>
+<p>以下の説明画像では、保護カバーの付いたマイコンで解説が続きますが、基本はカプトンテープで保護されたマイコンをお使いください。</p>
+<p><a href="guide_photos/IMG_1697_note.webp" target="_blank" rel="noopener"><img alt="ソケットの上にマイコンを重ね、横からすき間を確認する" src="guide_photos/IMG_1697_note.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><em>写真の赤い線の高さ（基板の表からマイコンの底まで）は、できれば8mm未満にしてください。ケースの中の高さ（基板の表からボトムケースの底まで）は約9mmです。ボトムケースと基板を重ねて、基板が浮き上がらないか試してください。</em></p>
+<h3 id="4-2">4-2. 基板側の手前を仮はんだする</h3>
+<p><a href="guide_photos/IMG_1699.webp" target="_blank" rel="noopener"><img alt="クリップで仮組みを固定する例" src="guide_photos/IMG_1699.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><em>仮はんだの間、クリップなどで挟んでも構いません（製作者は手で押さえています）。</em></p>
+<p>USB端子側（手前）のピンを、左右1本ずつ仮はんだで止めます。止めた後、<strong>マイコンが水平か</strong>横から確かめます。</p>
+<p><a href="guide_photos/IMG_1700.webp" target="_blank" rel="noopener"><img alt="手前のピンを左右1本ずつ仮固定する位置" src="guide_photos/IMG_1700.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<h3 id="4-3">4-3. 水平を合わせて、奥側も同様に仮はんだで止め、足を切る</h3>
+<p><a href="guide_photos/IMG_1701.webp" target="_blank" rel="noopener"><img alt="横から見てマイコンと基板の水平を確認する" src="guide_photos/IMG_1701.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<h3 id="4-4">4-4. 基板側のピンをすべてはんだ付けする</h3>
+<p><a href="guide_photos/IMG_1702.webp" target="_blank" rel="noopener"><img alt="足を切りそろえ、基板側のピンをはんだ付けした状態" src="guide_photos/IMG_1702.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a>
+はんだは、なるべく盛り上がらないようにします。</p>
+<p>裏側のスルーホール（ピンを通す金属の穴）まで、はんだが届くように流します。</p>
+<p><strong>はんだを入れすぎて隣のピンとブリッジしないように、確かめながら少しずつ作業します。</strong></p>
+<details class="optional">
+<summary>※ ピンの出っ張りが目立つ場合だけ読む</summary>
+<p>盛り上がっていても、意外と問題ないことが多いです。まず、キーボードのケースにはめて、キースイッチを付けてみてください。</p>
+<p>基板とトッププレートが強く当たって、すき間が大きく空いてしまう場合だけ、盛りすぎたはんだの両側にテープを貼って守り、棒やすりなどで削ります。<strong>削った後は、必ずはんだごてで温め直して、クラック（ひび）を防いでください。</strong></p>
+<p><a href="guide_photos/IMG_1738.webp" target="_blank" rel="noopener"><img alt="盛りすぎたはんだの両側にテープを貼って守る" src="guide_photos/IMG_1738.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+</details>
+<h3 id="4-5">4-5. 横からはんだを確認する</h3>
+<p>横から見て、基板側のピンにはんだがしっかり載っているか確かめます。</p>
+<p><a href="guide_photos/IMG_1705.webp" target="_blank" rel="noopener"><img alt="横から見てスルーホールとはんだの状態を確認する" src="guide_photos/IMG_1705.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><em>1・3・4・6番のピンは、はんだがしっかり流れ込んで固定されています。2番と5番は、もう少しはんだを流し込みたいところです。8番は、はんだが多すぎます。</em></p>
+<h3 id="4-6">4-6. ケースに入れて、USBの口の位置を確かめる</h3>
+<p>基板をケースの中に入れてみて、マイコンのUSBの口の位置を確認します。不安な場合は、ボトムケースもはめてみて、しっかりはまることを確認してください。ボトムケースがしっかり入れば、問題ありません。</p>
+<h3 id="4-7">4-7. ピンヘッダーとマイコンをはんだ付けする</h3>
+<p>水平をもう一度確かめてから、ピンヘッダーとマイコンをはんだ付けします。</p>
+<aside style="background:#eef6ff;border-left:6px solid #4a90d9;border-radius:10px;padding:10px 16px;margin:12px 0;color:#c62828">
+<p>※ ピンヘッダーには角度が付いているので、はんだ付けしなくても電気が通っていることが多いです。はんだ付けの前に、次の手順のファームウェアの書き込みを先に行い、マイコンの下にあるソケットにキースイッチを付けて、文字が入力できるかしっかり確認するのがよいです。</p>
+<p>はんだ付けせずに、このまま運用できる可能性があります。マイコンをいつでも交換できるメリットがあります。</p>
+<p>ダイオードの位置を確認し、はんだを再加熱（リフロー）しても、マイコンの位置のキーが入力できない場合は、カプトンテープが破れて、マイコンの金具とソケットの足が触れている可能性があります。その場合は、絶縁テープや同梱の保護カバーで保護してください。ただし、保護カバーを付けると、基板とのすき間が少し広がります。</p>
+</aside>
+
+<p><a href="guide_photos/IMG_1704.webp" target="_blank" rel="noopener"><img alt="マイコンと基板の向き・位置を確認する" src="guide_photos/IMG_1704.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><span id="s5" class="jump"></span></p>
+<h2 id="5">5. ファームウェアを書き込み、入力を確認する</h2>
+<h3 id="_9">左右それぞれにファームウェアを書き込む</h3>
+<p>ファームウェアは、キーボードを動かすプログラムです。左手用は <strong>「tibiboard30_left」で始まるファイル</strong>、右手用は <strong>「tibiboard30_right」で始まるファイル</strong>です。</p>
+<p><strong><a href="https://github.com/tibiboard/tibiboard.github.io/releases/download/firmware-v1.1.1-20261111/tibiboard30_v1.1.1_firmware.zip">ファームウェア一式（ZIP）をダウンロード</a></strong>し、「すべて展開」してください。左手用・右手用・設定リセット用の3つのUF2が入っています。通常の組み立てでは左手用と右手用を使います。</p>
+<ol>
+<li>データ通信ができるUSBケーブルで、左手側をパソコンにつなぎます。左手側は、ダイオードと振動モジュールのチップが、あらかじめはんだ付けされている方の基板です。</li>
+<li><p>リセットボタンを素早く2回押すと、書き込みモード（ブートローダーモード）になり、エクスプローラーにUSBドライブが表示されます。リセットボタンはUSB差し込み口の隣にあります（下の画像）。</p></li>
+<li>エクスプローラーが開いたら、「tibiboard30_left」で始まるファイルをドラッグ&amp;ドロップします。<strong style="color:#b51f35">書き込み後にコピーエラーが表示されても、内部では書き込みが完了しています。エラー表示は「×」で閉じて問題ありません。</strong></li>
+<li>エクスプローラーが自動で閉じたら完了です。右手側も同じ手順で、「tibiboard30_right」で始まるファイルを書き込みます。</li>
+</ol>
+<p><a href="guide_photos/IMG_1658_reset.webp" target="_blank" rel="noopener"><img alt="マイコンのリセットボタンの位置(赤い矢印)" src="guide_photos/IMG_1658_reset.webp" / width="1433" height="1075" loading="lazy" decoding="async"></a></p>
+<div class="photo-pair">
+<p><a href="guide_photos/IMG_1775.webp" target="_blank" rel="noopener"><img alt="組み立て後のリセットボタンの位置。USBの口の隣にあります" src="guide_photos/IMG_1775.webp" width="2200" height="1651" loading="lazy" decoding="async"></a></p>
+<p><a href="guide_photos/IMG_1776.webp" target="_blank" rel="noopener"><img alt="保護カバーを付けた時のリセットボタンの位置" src="guide_photos/IMG_1776.webp" width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+</div>
+<h3 id="_10">左右をペアリングして入力を確認する</h3>
+<ol>
+<li>左手側を、USBケーブルでパソコンにつなぎます。</li>
+<li>右手側にも、別のUSBケーブルで電気を送ります（データ通信ができないケーブルでも大丈夫です）。</li>
+<li>左右を近くに置きます。左右は自動でつながります。</li>
+<li>ソケットの両端（2つの接点）にピンセットの先を同時に当てて、メモ帳などで、左右両方のキーが反応するか1つずつ確認します。</li>
+</ol>
+<p><a href="guide_photos/IMG_1707.webp" target="_blank" rel="noopener"><img alt="ソケットの両端にピンセットを当てて入力を確かめる" src="guide_photos/IMG_1707.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p><strong>右手側だけをパソコンにつないでも、文字は入力できません。</strong> 右手の入力は、無線で左手を通ってパソコンに届きます。</p>
+<p>反応しないキーがある時は、そのソケットのはんだ付けとダイオードの位置を確認してください。はんだは、こてで温め直すと直ることが多いです（リフロー）。</p>
+<p><span id="s6" class="jump"></span></p>
+<h2 id="6">6. 振動モーターを取り付ける</h2>
+<ol>
+<li>電線の両端の被覆を短くむきます（芯線を傷つけないように）。</li>
+<li>それぞれをはんだ付けします。極性（＋・−）は関係ないので、どちらの線をどちらにはんだ付けしても大丈夫です。ただし、隣り合ったパッドがはんだでショートしないように注意してください。</li>
+</ol>
+<p><a href="guide_photos/IMG_1715.webp" target="_blank" rel="noopener"><img alt="振動モーターの2端子と基板CN1の丸いパッド2か所を電線で接続した状態" src="guide_photos/IMG_1715.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p>※電線はある程度長さがある方が、ケースに収めるときに楽です。</p>
+<h3 id="usb">USBにつないで振動を確認する</h3>
+<p>左手側をUSBでパソコンにつなぎます。電源オンの合図で振動するか確かめます。</p>
+<p><span id="s7" class="jump"></span></p>
+<h2 id="7">7. バッテリーを取り付ける</h2>
+<p><strong>USBを外し、電源スイッチをOFFにしてから作業します。下の写真の向きで、右がOFF、左がONです。</strong></p>
+<p><a href="guide_photos/IMG_1721.webp" target="_blank" rel="noopener"><img alt="バッテリーの赤線はマイコンの＋パッド、黒線は基板BAT−へ接続する位置とスイッチOFF方向" src="guide_photos/IMG_1721.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p>バッテリーの赤い線と黒い線の先を、触れ合わせないでください（ショートして、熱くなったり火が出たりします）。はんだごてをバッテリーに当てないでください。</p>
+<ol>
+<li>バッテリーの<strong>赤い線を、マイコンの＋パッド</strong>（写真の赤丸）にはんだ付けします。</li>
+<li>バッテリーの<strong>黒い線を、基板の「BAT−」パッド</strong>にはんだ付けします。</li>
+<li>隣とはんだがつながっていないか確かめます。</li>
+<li>電源スイッチを左に倒してONにし、電源が入るか確かめます（上の写真の向き）。確かめたらOFFに戻します。</li>
+</ol>
+<p><span id="s8" class="jump"></span></p>
+<h2 id="8">8. 他の部品を取り付ける</h2>
+<p>USB端子の近くへ、写真の向きで透明カバーを付けます。<strong>小さい丸穴が、マイコンのリセットの位置に合う向き</strong>にします。</p>
+<p><a href="guide_photos/IMG_1706.webp" target="_blank" rel="noopener"><img alt="透明なLED拡散カバーの拡大写真" src="guide_photos/IMG_1706_detail.webp" / width="1371" height="756" loading="lazy" decoding="async"></a></p>
+<p><a href="guide_photos/IMG_1727.webp" target="_blank" rel="noopener"><img alt="LED反射用カバーの向きと、ボトムケースのポロン・バッテリー・振動モーターの配置例" src="guide_photos/IMG_1727.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p>バッテリーと振動モーターの固定には、付属の両面テープを使えます。振動モーターは、しっかり固定することで良い振動が鳴ります。はめ込みが緩いと感じた場合は、画像のように一面ずつテープを貼って厚みを増やし、はめ込みがきつくなるまで調整するのがコツです。ボトムケースは左右共通です。モーターがしっかり固定できる方を左手用にしてください。</p>
+<p><a href="guide_photos/IMG_1770.webp" target="_blank" rel="noopener"><img alt="振動モーターの面にテープを貼って厚みを増やし、ボトムケースの部屋にはめた例" src="guide_photos/IMG_1770.webp" width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<p>さらに、ポロンを1枚、あるいは2枚、振動モーターの上に貼ることで、基板に強く当たり、振動モーターが固定されます。振動も変化しますので、お好みの方をお選びください。ボトムケースが膨らんでしまう場合は、1枚にとどめてください。</p>
+<p>基板をスライドするようにケースに入れて、ボトムケースを爪に引っかかるようにはめます。ケースを閉じる時は、電線を挟まないように気をつけてください。<strong>最後にボトムケース固定板をすき間に押し込みます。</strong></p>
+<p><a href="guide_photos/IMG_1732.webp" target="_blank" rel="noopener"><img alt="ボトムケース固定板をケースにぴったり収まるまで押し込んだ完成状態" src="guide_photos/IMG_1732.webp" / width="2200" height="1650" loading="lazy" decoding="async"></a></p>
+<h3 id="rubber-feet">ゴム足を付ける</h3>
+<p>ゴム足は、なるべく外側で、バランスの取れる位置を見つけて設置してください。ボトムケースの端に付けても良いですし、写真のようにケースとボトムケースにまたがるように設置するなど、工夫して最も良い位置を探してみてください。</p>
+<p><a href="guide_photos/IMG_1747.jpeg" target="_blank" rel="noopener"><img alt="ボトムケースとケース本体にまたがるようにゴム足を貼り付けた例" src="guide_photos/IMG_1747.jpeg" width="4032" height="3024" loading="lazy" decoding="async"></a></p>
+<p>付属のゴム足がお好みに合わない場合は、お好みのものを別途お買い求めください。</p>
+<h3 id="_11">完成</h3>
+<p><a href="guide_photos/IMG_1741.jpeg" target="_blank" rel="noopener"><img alt="完成したtibiboard30" src="guide_photos/IMG_1741.jpeg" / width="4032" height="3024" loading="lazy" decoding="async"></a></p>
+<p>完成したら、<a href="使い方ガイド.html">使い方ガイド</a>へ進んでください。</p>
+<p><span id="trouble" class="jump"></span></p>
+<h2 id="_12">困ったとき</h2>
+<style>
+details.tr{border:2px solid #eee;border-radius:12px;margin:10px 0;padding:0 16px}
+details.tr>summary{cursor:pointer;font-weight:700;font-size:1.15em;padding:14px 0;list-style:none}
+details.tr>summary::-webkit-details-marker{display:none}
+details.tr>summary::before{content:"▶";color:#e0197a;display:inline-block;width:1.4em;transition:transform .15s}
+details.tr[open]>summary::before{transform:rotate(90deg)}
+p.tr-sep{margin:28px 0 8px;padding-top:16px;border-top:2px dashed #ccc;color:#666;font-weight:700}
+details.tr.sub{margin:8px 0 8px 12px;border-width:1px}
+details.tr.sub>summary{font-size:1em;padding:10px 0}
+details.tr.sub>summary::before{content:"▶";font-size:.75em;width:1.6em}
+</style>
+
+<p>見出しを押すと開きます。</p>
+<details class="tr">
+<summary>左右がつながらない・ファームウェアを入れ直す</summary>
+<p>左右の記録が食い違うと、左右がつながりません。左右とも、記録を消してから書き込み直します。</p>
+<ol>
+<li>
+<p>リセットボタンを素早く2回押すと、書き込みモード（ブートローダーモード）になり、エクスプローラーにUSBドライブが表示されます。リセットボタンはUSB差し込み口の隣にあります（下の画像）。</p>
+<p>キーボード背面の2つのパッドにピンセットで同時に触れることでも、リセットボタンと同じ操作ができます。</p>
+<p>どちらも、1回の操作で通常の再起動、素早く2回続けて操作すると書き込みモードになります。</p>
+<p>ブートローダーキーでも開けます。最初のキー配置では、左手のBを押しながら右手の「.」を押すと、レイヤー4に移動します。左手側はAの位置、右手側はKの位置がブートローダーキーです。押した側のキーボードがUSBドライブとしてエクスプローラーに表示されます。</p>
+<div class="photo-pair" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0"><a href="guide_photos/IMG_1775.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1775.webp" alt="USB差し込み口の隣のリセットボタン（1775）" style="width:100%;height:auto" loading="lazy"></a><a href="guide_photos/IMG_1776.webp" target="_blank" rel="noopener"><img src="guide_photos/IMG_1776.webp" alt="カバー付きのリセットボタン（1776）" style="width:100%;height:auto" loading="lazy"></a></div>
+<p><video src="guide_photos/pads_back.mp4" controls muted playsinline loop preload="metadata" style="width:100%;max-width:520px;border-radius:12px"></video></p>
+</li>
+<li>
+<p><a href="https://github.com/tibiboard/tibiboard.github.io/releases/download/firmware-v1.1.1-20261111/tibiboard30_v1.1.1_firmware.zip">ファームウェア一式（ZIP）</a>をダウンロードして展開し、中の<strong>リセット用のファームウェア</strong>をドラッグ&amp;ドロップします。設定が全部消えます。</p>
+</li>
+<li>書き込み用のドライブが表示されていない場合は、もう一度、裏面のパッド（シカクタイプはリセットボタンでも）で開きます。<strong>左手用ファームウェア</strong>を書き込みます。</li>
+<li>右手側も1〜3と同じようにします（3は<strong>右手用ファームウェア</strong>）。</li>
+<li>近くのほかの無線キーボードの電源を切り、左右を同時に電源オンにします。左右が自動でつながります。</li>
+<li>パソコンなどに古い「tibiboard30」の登録が残っている場合は削除して、もう一度ペアリングします。</li>
+</ol>
+</details>
+<details class="tr">
+<summary>保証・お問い合わせ</summary>
+<p><strong>保証について：</strong> お受け取りから14日以内の初期不良は、交換で対応いたします。</p>
+<ul>
+<li>完成品：届いた時点で動かない・すぐに動かなくなった</li>
+<li>キット：届いた部品が最初から壊れている・足りない</li>
+</ul>
+<p>次の場合は、保証の対象外です。</p>
+<ul>
+<li>組み立て中の破損（はんだ付けの失敗、部品を熱で傷めた、ケースが割れた など）</li>
+<li>改造したもの、落とした・水にぬらしたもの、電池を正しく扱わなかったもの</li>
+<li>お受け取りから14日を過ぎたもの</li>
+</ul>
+<p>ご連絡は、ご購入の時に届いたメール（件名の最後が「ご購入いただきありがとうございます。」）の一番下にあるフォーム、または <a href="https://x.com/tibiboard">X の DM</a> からどうぞ。</p>
+<p><strong>質問・その他のご連絡：</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLScIFtdFbQhRiCMpurLB_nF9zxXo1o-a1HjC8_XR0zbLKD0OeQ/viewform">お問い合わせフォーム</a> からどうぞ（名前もメールアドレスも要りません）。</p>
+<p>X：<a href="https://x.com/tibiboard">@tibiboard</a></p>
+<p>ここに載っていない問題は、ZMK公式のトラブルシューティング（英語）：<a href="https://zmk.dev/docs/troubleshooting/connection-issues">zmk.dev/docs/troubleshooting</a> も参考になります。</p>
+</details></article></main><!-- 2026-10-20 Claude: 目次をいつでも出す(パソコン=左に固定・それ以外=左下の「目次」ボタン)。render_photo_guide.py が </body> の前に差し込む -->
+<style>
+#tocnav{position:fixed;z-index:50;font-size:16px;line-height:1.5}
+#tocnav ol{list-style:none;margin:0;padding:0}
+#tocnav a{display:block;padding:6px 12px;border-radius:8px;color:#333;text-decoration:none}
+#tocnav li.sub a{padding-left:22px;font-size:14px}
+#tocnav a:hover{background:#f3e3ec}
+#tocnav a.now{background:#e0197a;color:#fff;font-weight:700}
+#tocnav .toc-group{border:0;margin:3px 0;padding:0;background:none}
+#tocnav .toc-group>summary{font-size:16px;font-weight:700;line-height:1.5;cursor:pointer;padding:9px 10px;border-radius:8px;list-style:none}
+#tocnav .toc-group>summary::-webkit-details-marker{display:none}
+#tocnav .toc-group>summary::before{content:'▸';display:inline-block;width:18px;color:#a33068}
+#tocnav .toc-group[open]>summary::before{content:'▾'}
+#tocnav .toc-group.current-group>summary{background:#f5e3ed;color:#9c2158}
+#tocnav .toc-group ol{padding-bottom:6px}
+#tocnav .toc-group a{font-size:14px;padding:6px 10px 6px 25px}
+#tocbtn{display:none}
+@media (min-width:1280px){
+  #tocnav{left:16px;top:16px;width:240px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0002;padding:10px}
+  #tocnav .ttl{font-weight:700;padding:4px 12px 8px;color:#e0197a}
+  body{padding-left:260px}
+  .toc-inline{display:none}
+}
+@media (max-width:1279px){
+  #tocnav{left:0;top:0;bottom:0;width:min(300px,82vw);background:#fff;box-shadow:2px 0 14px #0003;padding:16px 10px;overflow:auto;transform:translateX(-105%);transition:transform .2s}
+  #tocnav.open{transform:none}
+  #tocnav .ttl{font-weight:700;padding:4px 12px 8px;color:#e0197a}
+  #tocbtn{display:block;position:fixed;left:12px;bottom:16px;z-index:51;font:700 17px/1 "Yu Gothic",sans-serif;background:#e0197a;color:#fff;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 2px 10px #0003}
+}
+</style>
+<nav id="tocnav" aria-label="目次"><div class="ttl">目次</div><ol id="toclist"></ol></nav>
+<button id="tocbtn" type="button">目次</button>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('main h2')).forEach(function(h){if(h.textContent.trim()==='目次'){h.classList.add('toc-inline'); var n=h.nextElementSibling; if(n&&n.tagName==='UL') n.classList.add('toc-inline');}});
+  var usage=document.querySelector('main h1'); usage=usage&&usage.textContent.trim()==='tibiboard30 使い方ガイド';
+  var heads=[].slice.call(document.querySelectorAll(usage?'main h2, main h3, main h4, main details.tr:not(.sub)>summary':'main h2')).filter(function(h){return h.textContent.trim()!=='目次';});
+  var list=document.getElementById('toclist'), nav=document.getElementById('tocnav'), btn=document.getElementById('tocbtn'), links=[];
+  var groupLists={},groupDetails=[];
+  if(usage){
+    ['電源・LED','機器と接続する','アプリを使う','出荷時のキー配置','充電・電池','困ったとき・保証'].forEach(function(name){
+      var li=document.createElement('li'),d=document.createElement('details'),summary=document.createElement('summary'),ol=document.createElement('ol');
+      d.className='toc-group';summary.textContent=name;d.appendChild(summary);d.appendChild(ol);li.appendChild(d);list.appendChild(li);groupLists[name]=ol;groupDetails.push(d);
+    });
+    heads=heads.filter(function(h){return ['パソコンとつなぐ・アプリを入れる','はじめに使うとき'].indexOf(h.textContent.trim())===-1;});
+  }
+  heads.forEach(function(h,i){
+    var prev=h.previousElementSibling, id=(prev&&prev.classList&&prev.classList.contains('jump')&&prev.id)?prev.id:(h.id||('h'+i));
+    if(!document.getElementById(id)) h.id=id;
+    var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+id; a.textContent=h.textContent; if(h.tagName!=='H2') li.className='sub'; li.appendChild(a);
+    var host=list;
+    if(usage){var text=h.textContent.trim(),group='アプリを使う';
+      if(text==='電源を入れる'||text==='LEDで電池の残りを確認する')group='電源・LED';
+      else if(text==='充電・電池の注意点'||text==='充電する'||text==='電池を安全に使う')group='充電・電池';
+      else if(text==='パソコン・スマートフォン・タブレットと接続する')group='機器と接続する';
+      else if(text==='出荷時のキー配置')group='出荷時のキー配置';
+      else if(text==='困ったとき'||h.tagName==='SUMMARY')group='困ったとき・保証';
+      host=groupLists[group];
+    }
+    host.appendChild(li); links.push([a,h]);
+    a.addEventListener('click',function(){var d=h.closest('details'); while(d){d.open=true; d=d.parentElement.closest('details');} nav.classList.remove('open');});
+  });
+  btn.addEventListener('click',function(){nav.classList.toggle('open');});
+  function mark(){var cur=null; links.forEach(function(p){if(p[1].getClientRects().length&&p[1].getBoundingClientRect().top<120) cur=p;}); links.forEach(function(p){p[0].classList.toggle('now',p===cur);});groupDetails.forEach(function(d){d.classList.toggle('current-group',!!cur&&d.contains(cur[0]));});}
+  window.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
+</body></html>

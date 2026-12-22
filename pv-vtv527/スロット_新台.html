@@ -3,9 +3,10 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ちびスロット — ばつべーをそろえろ!</title>
-<script src="asobi_common.js"></script>
+<script src="asobi_common.js?v=20261023-active50"></script>
 <style>
 /* 2026-08-15 スマホ対策: 下引っ張り更新リセット+画像ドラッグ防止 */
 html,body{overscroll-behavior-y:contain}
@@ -33,7 +34,7 @@ h1{font-size:40px;letter-spacing:6px;color:var(--mint);margin:6px 0 2px}
 /* リール窓 */
 .window{background:#0d060b;border:5px solid var(--gold-deep);border-radius:16px;padding:14px;display:flex;gap:12px;justify-content:center;box-shadow:inset 0 6px 18px rgba(0,0,0,.9)}
 .reel{width:200px;height:250px;background:linear-gradient(#fff,#e8e4ea 50%,#cfc8d4);border-radius:10px;overflow:hidden;position:relative;border:3px solid #b8b0be}
-.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:56px;z-index:3;pointer-events:none}
+.reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:3;pointer-events:none}
 .reel::before{top:0;background:linear-gradient(rgba(0,0,0,.45),transparent)}
 .reel::after{bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.45))}
 .strip{position:absolute;left:0;top:0;width:100%}
@@ -94,7 +95,8 @@ h1{font-size:40px;letter-spacing:6px;color:var(--mint);margin:6px 0 2px}
 #dark{position:fixed;inset:0;background:#000;z-index:70;opacity:0;pointer-events:none;transition:opacity .12s}
 #dark.on{opacity:1}
 .reeldark{position:absolute;inset:0;background:#000;z-index:5;opacity:0;pointer-events:none}
-.reeldark.on{opacity:1;animation:reelflicker .15s steps(2) 3}
+.reeldark.on{opacity:1;animation:reeldark-off var(--dark-ms,900ms) step-end forwards}
+@keyframes reeldark-off{from{opacity:1}to{opacity:0}}
 @keyframes reelflicker{50%{opacity:.72}}
 /* 小当たりコイン落下 */
 .coinfall{position:fixed;font-size:80px;z-index:60;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));animation:coinfall2 1.05s cubic-bezier(.3,1.6,.4,1) forwards}
@@ -130,7 +132,7 @@ h1{font-size:40px;letter-spacing:6px;color:var(--mint);margin:6px 0 2px}
 #fxbtn{background:#3a2233;color:#ffd54f;border:3px solid #5a4030;border-radius:999px;padding:12px 32px;font-weight:900;font-size:22px;cursor:pointer;font-family:inherit;margin-top:4px}
 #fxov{position:fixed;inset:0;background:rgba(13,6,11,.85);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
 #fxov.show{display:flex}
-.fxbox{background:#fff;color:var(--ink);border:6px solid var(--gold);border-radius:28px;padding:34px 40px;max-width:720px;width:100%;font-weight:900}
+.fxbox{box-sizing:border-box;max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);border:6px solid var(--gold);border-radius:28px;padding:34px 40px;max-width:720px;width:100%;font-weight:900}
 .fxbox h3{color:#8a6a10;letter-spacing:4px;font-size:32px;text-align:center;margin-bottom:18px}
 .fxbox .row{display:flex;justify-content:space-between;border-bottom:3px solid #f0e8d0;padding:15px 4px;font-size:25px}
 .fxbox .row b{color:var(--pink-deep)}
@@ -188,15 +190,31 @@ h1{font-size:40px;letter-spacing:6px;color:var(--mint);margin:6px 0 2px}
   .fxbox .row{font-size:15px;padding:9px 2px}
   .fxbox .foot{font-size:12px;margin-top:8px}
 }
+.fxbox .row{gap:12px}.fxbox .row>span{min-width:0}.fxbox .row>b{flex-shrink:0;white-space:nowrap}
+/* 予告色はリール停止後も次の回転まで保持。常時電飾より優先する。 */
+.machine.lamp-green .bulb{background:#28ca69;box-shadow:0 0 12px 3px rgba(40,202,105,.8)}
+.machine.lamp-red .bulb{background:#f43d4e;box-shadow:0 0 12px 3px rgba(244,61,78,.8)}
+.machine.pre-green .reel{border-color:#39a563}
+.machine.pre-red .reel{border-color:#c95a65}
+.machine.gold-frame .window{outline:5px solid #ffd54f;box-shadow:0 0 22px #ffd54f}
+#devpanel.folded button[data-k]{display:none}
+#fxov{z-index:130}
+#play-count{position:relative;display:block;min-width:88px;padding:12px 16px 6px;margin:15px 0 12px;background:#faf9f6;color:#30272c;border:1px solid #aaa29d;border-radius:4px;box-shadow:0 3px 0 #d3cec9,0 5px 0 #827a76;font:900 44px/1.2 ui-monospace,monospace;text-align:center}
+#play-count::before{content:"";position:absolute;left:18px;right:18px;top:-7px;height:13px;border-left:4px solid #827a76;border-right:4px solid #827a76}
+.counter-turn{animation:counter-turn .18s ease-out;transform-origin:top}
+@keyframes counter-turn{from{transform:rotateX(-30deg);opacity:.65}to{transform:rotateX(0);opacity:1}}
+@media(max-width:640px){#play-count{min-width:62px;font-size:34px;padding:10px 12px 4px}}
 </style>
 </head>
 <body>
 <div id="nocoin"><div class="stamp"><span class="c">🪙</span></div></div>
 
 <h1>🎰 ちびスロット</h1>
-<a class="backbtn" href="shop/index.html?in=1">お店にもどる</a>
+<div style="font-size:24px;font-weight:900;margin:6px 0">あたり確率 1/100</div>
+<a class="backbtn" href="shop/index.html?in=1&v=21">お店にもどる</a>
 
 <div class="coin" id="status"></div>
+<output id="play-count" aria-label="遊んだ累計回数"><span id="play-count-value">0</span></output>
 <button id="fxbtn">❔ 演出のひみつ</button>
 
 <div id="fxov"><div class="fxbox">
@@ -236,12 +254,12 @@ h1{font-size:40px;letter-spacing:6px;color:var(--mint);margin:6px 0 2px}
 <div id="msg"></div>
 <div id="tobira">🔑 かぎを 手に入れた!
   <div style="font-size:16px;font-weight:900;margin-top:8px">トップの <b>宝箱</b>で あけよう</div>
-  <a href="shop/index.html?in=1#takara">宝箱へ ▶</a>
+  <a href="shop/index.html?in=1&v=21#takara">宝箱へ ▶</a>
   <!-- 2026-09-13 たけろう設計: その場の3択はやめ、トップの宝箱で開ける。下のボタンは残すが隠す -->
   <button id="openchest" hidden style="margin-top:10px;background:#e84898;color:#fff;border:0;border-bottom:6px solid #e0197a;border-radius:12px;padding:12px 26px;font-weight:900;font-size:20px;cursor:pointer;font-family:inherit">🎁 たからばこを あける ▶</button>
 </div>
 <div id="dark"></div>
-<div class="links"><a href="shop/index.html?in=1">お店にもどる</a> / <a href="shop/うさぎのへや.html">うさぎ図鑑</a></div>
+<div class="links"><a href="shop/index.html?in=1&v=21">お店にもどる</a> / <a href="shop/うさぎのへや.html">うさぎ図鑑</a></div>
 
 <script>
 /* ============================================================
@@ -443,18 +461,42 @@ function makeSymEl(sym){
 /* リール帯: 全絵柄を縦に並べたループ帯(🪙🔁は彩りとして帯にだけ混ぜる。最終結果には使わない) */
 function buildStrip(el){ el.innerHTML=''; const seq=[...ALL_STRIP,...ALL_STRIP].sort(()=>Math.random()-.5);
   seq.concat(seq.slice(0,2)).forEach(sym=>{ el.appendChild(makeSymEl(sym)); }); }
-['r0','r1','r2'].forEach(id=>buildStrip($(id).querySelector('.strip')));
+['r0','r1','r2'].forEach((id,i)=>showSymbol(id,[STD,VARIANTS[0],VARIANTS[5]][i]));
 function showSymbol(reelId, sym){ const strip=$(reelId).querySelector('.strip');
   strip.innerHTML=''; strip.appendChild(makeSymEl(sym)); strip.style.transform='translateY(0)'; }
 /* リールを個別に真っ暗にする(消灯1/2用)。r0/r1/r2に重ねる */
-function reelDark(ids, on){
-  ids.forEach(id=>{
-    let ov = document.getElementById('rdark_'+id);
-    if(!ov){ ov=document.createElement('div'); ov.id='rdark_'+id; ov.className='reeldark'; $(id).appendChild(ov); }
-    ov.classList.toggle('on', on);
-  });
+function reelDark(ids,on,durationMs=900){
+ ids.forEach(id=>{
+  const old=document.getElementById('rdark_'+id);
+  if(old)old.remove();
+  if(!on)return;
+  const ov=document.createElement('div');
+  ov.id='rdark_'+id;ov.className='reeldark on';
+  ov.dataset.until=String(Date.now()+durationMs);
+  ov.style.setProperty('--dark-ms',durationMs+'ms');
+  $(id).appendChild(ov);
+ });
 }
-
+function clearExpiredDark(){
+ document.querySelectorAll('.reeldark').forEach(e=>{if(Date.now()>=Number(e.dataset.until||0))e.remove();});
+}
+window.addEventListener('pageshow',clearExpiredDark);
+window.addEventListener('orientationchange',clearExpiredDark);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)clearExpiredDark();});
+const PLAY_COUNT_KEY='chibi_slot_play_count_v1';
+function readPlayCount(fallback=0){
+ try{const raw=localStorage.getItem(PLAY_COUNT_KEY);if(raw===null)return fallback;const n=Number(raw);return Number.isSafeInteger(n)&&n>=0?n:fallback;}catch(e){return fallback;}
+}
+let playCount=readPlayCount();
+function renderPlayCount(){document.getElementById('play-count-value').textContent=playCount.toLocaleString('ja-JP');}
+function countPlay(){
+ playCount=Math.min(Number.MAX_SAFE_INTEGER,readPlayCount(playCount)+1);
+ try{localStorage.setItem(PLAY_COUNT_KEY,String(playCount));}catch(e){}
+ renderPlayCount();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const card=document.querySelector('#play-count');card.classList.remove('counter-turn');void card.offsetWidth;card.classList.add('counter-turn');}
+}
+window.addEventListener('storage',e=>{if(e.key===PLAY_COUNT_KEY||e.key===null){playCount=readPlayCount();renderPlayCount();}});
+renderPlayCount();
 let spinning=false;
 let replayPending=false; /* 🔁が揃った直後に立てる。次の1回だけコインを消費しない */
 /* 2026-08-20: コイン表示は丸い金貨GUI(asobi_common.js)に統一。スピン+数字ロールも向こうが持つ */
@@ -482,41 +524,95 @@ function runCoinFall(){
   }
 }
 
-/* ============================================================
-   演出の期待度 改定(2026-08-20 v2.2・オーナー指示)。大当たり=1/100は変更しない(C.drawPriority)。
-   「大当たりの時に出る演出」の重みFX.wは大当たりが出た瞬間にのみ選ぶ内訳(旧仕様と同じ仕組み)。
-   v2.1: kyuin.29 / gyogun.21 / delay.17 / cutin.10 / 消灯1.08(a1) / 消灯2.08(a2) / 消灯3.07 = 合計1.0
-   v2.2: ひみつ「ばつべーの声」を追加(w=.06)。既存7項目からその分を均等に間引いて正規化(旧値×0.94):
-     kyuin .273 / gyogun .197 / delay .160 / cutin .094 / 消灯1 .075(a1) / 消灯2 .075(a2) / 消灯3 .066 / 声 .06 = 合計1.0
-   キュイン・レバー無反応・ばつべーの声は「大当たりの時にしか出さない」ので期待度100%(かくてい)。ばつべーの声は❔表では
-   あえて「ひみつ」とだけ表示し、確定であることは明かさない。
-   魚群・カットイン・消灯1・2は今回からハズレでもガセとして出す。期待度を指定どおりにする式:
-     a*P(big) / (a*P(big) + b*P(miss)) = 期待度   ( P(big)=0.01, P(miss)=0.99 )
-     → b = a * [0.01*(1-期待度)] / [期待度*0.99]
-     魚群(期待度50%):  比率 ≒0.0101 → b_gyogun = a(.197)*0.0101 ≒ 0.00199
-     カットイン(期待度50%): 比率 ≒0.0101 → b_cutin  = a(.094)*0.0101 ≒ 0.00095
-     消灯1(期待度5%):  比率 ≒0.192  → b1 = a1(.075)*0.192 ≒ 0.0144
-     消灯2(期待度20%): 比率 ≒0.0404 → b2 = a2(.075)*0.0404 ≒ 0.0030
-   消灯3・ばつべーの声は大当たり確定演出なので、ハズレ側には出さない(b=0)。
-   小当たり(🪙🪙🪙 +2枚)はハズレの中で約1/12(≒.0833)、リプレイ(🔁🔁🔁)は約1/10(.10)。
-   魚群/カットインがガセで出た時は、はずれ目でも「標準・標準・×」のリーチ目にして刺す(ただの一様ハズレにしない)。
-   ============================================================ */
+/* v10: 大当たり1/100。期待度から外れ側の出現率を計算し、説明と抽選を共通化。 */
+/* 出現率を直接指定。同じ当たり回転に複数演出を許すので、確定演出を極端に薄くしない。 */
+const BIG_P=.01;
 const FX=[
-  {id:'kyuin',    w:.273},
-  {id:'gyogun',   w:.197},
-  {id:'delay',    w:.160},
-  {id:'cutin',    w:.094},
-  {id:'blackout1',w:.075},
-  {id:'blackout2',w:.075},
-  {id:'blackout3',w:.066},
-  {id:'voice',    w:.06}
+ {id:'blackout1',label:'消灯1（リール1つ）',occurrence:.04,winMass:.002},
+ {id:'blackout2',label:'消灯2（リール2つ）',occurrence:.02,winMass:.002},
+ {id:'goldframe',label:'リール枠が 金色になる',occurrence:.02,winMass:.004},
+ {id:'reverse',label:'右リールだけ 逆回転',occurrence:.015,winMass:.003},
+ {id:'restart',label:'一瞬止まって 再始動',occurrence:.008,winMass:.0024},
+ {id:'gyogun',label:'ばつべーの大群が よこぎる',occurrence:.008,winMass:.0032},
+ {id:'cutin',label:'ばつべーが ドーンと出る',occurrence:.008,winMass:.0024},
+ {id:'kyuin',label:'キュイン！（高い音）',occurrence:.004,winMass:.004},
+ {id:'delay',label:'レバーをひいても うごかない',occurrence:.004,winMass:.004},
+ {id:'blackout3',label:'消灯3（リール3つ）',occurrence:.004,winMass:.004},
+ {id:'voice',label:'かくし演出',occurrence:.004,winMass:.004}
 ];
-const MISS_SMALLWIN_P = 1/12;
-const MISS_REPLAY_P   = 1/10;
-const MISS_BLACK1_P   = 0.0144;
-const MISS_BLACK2_P   = 0.0030;
-const MISS_GYOGUN_P   = 0.00199;
-const MISS_CUTIN_P    = 0.00095;
+for(const f of FX){f.chance=f.displayChance=f.winMass/f.occurrence;f.w=f.winMass/BIG_P;}
+const NORMAL_REACH=[
+ {symbol:STD,chance:.10,label:'普通のばつべー'},
+ {symbol:VARIANTS[0],chance:.05,label:'ティアラ'},
+ {symbol:VARIANTS[5],chance:.03,label:'王冠'}
+];
+const MISS_SMALLWIN_P=1/12,MISS_REPLAY_P=1/10;
+const missMass=(w,chance)=>w*BIG_P*(1-chance)/(chance*(1-BIG_P));
+const PATHS=[];
+for(const f of FX){
+ if(f.chance===1)continue;
+ for(const [prelude,share] of [[null,.5],['green',.35],['red',.15]]){
+  PATHS.push({id:(prelude||'direct')+'-'+f.id,fx:f.id,prelude,w:f.w*share,chance:f.chance,missP:(f.occurrence-f.winMass)*share/.99});
+ }
+}
+for(const r of NORMAL_REACH){
+ for(const [prelude,share] of [['green',2/3],['red',1/3]])PATHS.push({id:prelude+'-'+r.symbol.id,fx:null,prelude,w:(.20/3)*share,chance:r.chance,symbol:r.symbol,normalReach:true,missP:missMass((.20/3)*share,r.chance)});
+}
+/* advanced当たり80%・普通リーチ当たり20%。色なしの強演出も常に候補に残す。 */
+for(const prelude of ['green','red']){
+ const winColor=.008*(prelude==='green'?.35:.15)+.002*(prelude==='green'?2/3:1/3);
+ const missColor=.99*PATHS.filter(p=>p.prelude===prelude).reduce((s,p)=>s+p.missP,0);
+ const advanceRate=prelude==='green'?.30:.50;
+ PATHS.push({id:prelude+'-quiet',fx:null,prelude,w:0,chance:0,missP:(winColor+missColor)*(1/advanceRate-1)/.99});
+}
+const missTotal=MISS_SMALLWIN_P+MISS_REPLAY_P+PATHS.reduce((s,p)=>s+p.missP,0);
+if(missTotal>1)throw Error('外れの出現率が1を超えています');
+function spinPlan(big,rng=Math.random){
+ if(big){
+  const symbol=NORMAL_REACH[Math.floor(rng()*3)].symbol;
+  if(rng()<.20)return {big:true,fx:null,fxIds:[],prelude:rng()<2/3?'green':'red',symbol,normalReach:true,missType:'normal'};
+  const pick=rng(),primary=pick<.30?'restart':pick<.70?'gyogun':'cutin';
+  const guaranteed=['kyuin','delay','blackout3','voice'];
+  for(let i=guaranteed.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[guaranteed[i],guaranteed[j]]=[guaranteed[j],guaranteed[i]];}
+  const fxIds=[primary,...guaranteed.slice(0,2)];
+  // 全消灯と部分消灯は重ねず、それぞれの見せ場を確保。
+  if(!fxIds.includes('blackout3')){
+   const partial=rng();
+   if(partial<.50)fxIds.push('blackout2');else fxIds.push('blackout1');
+  }
+  if(rng()<.50)fxIds.push('goldframe');
+  if(rng()<.375)fxIds.push('reverse');
+  const color=rng();
+  return {big:true,fx:primary,fxIds,prelude:color<.35?'green':color<.50?'red':null,symbol,normalReach:false,missType:'normal'};
+ }
+ let t=rng();
+ if((t-=MISS_SMALLWIN_P)<0)return {big:false,fx:null,fxIds:[],missType:'small'};
+ if((t-=MISS_REPLAY_P)<0)return {big:false,fx:null,fxIds:[],missType:'replay'};
+ for(const p of PATHS)if((t-=p.missP)<0)return {...p,big:false,fxIds:p.fx?[p.fx]:[],missType:'normal'};
+ return {big:false,fx:null,fxIds:[],missType:'normal'};
+}
+function spinFinals(plan,rng=Math.random){
+  if(plan.big)return [plan.symbol,plan.symbol,plan.symbol];
+  if(plan.missType==='small')return [COIN,COIN,COIN];
+  if(plan.missType==='replay')return [REPLAY,REPLAY,REPLAY];
+  if(plan.normalReach || plan.fx==='gyogun' || plan.fx==='cutin' || ['goldframe','reverse','restart'].includes(plan.fx)){
+    const symbol=plan.symbol||STD;
+    const others=ALL.filter(s=>s.id!==symbol.id);
+    return [symbol,symbol,others[Math.floor(rng()*others.length)]];
+  }
+  const first=ALL[Math.floor(rng()*ALL.length)];
+  const others=ALL.filter(s=>s.id!==first.id);
+  return [first,others[Math.floor(rng()*others.length)],ALL[Math.floor(rng()*ALL.length)]];
+}
+const fxRows=['blackout1','blackout2','blackout3','goldframe','reverse','restart','gyogun','cutin','kyuin','delay','voice'].map(id=>FX.find(f=>f.id===id));
+const fxbox=document.querySelector('.fxbox');
+fxbox.innerHTML='<button type="button" id="fxclose" style="float:right;font:inherit;padding:6px 12px;cursor:pointer">とじる</button><h3>— 演出のひみつ —</h3>'+
+  '<h3>前兆</h3><div class="row"><span>やわらかい 二音が鳴る</span></div><div class="row"><span>リールの枠 または ランプが 緑になる</span></div><div class="row"><span>リールの枠 または ランプが 赤になる</span></div><p style="font-size:18px;line-height:1.7">前兆演出は、期待度の高い演出に発展しやすいです。赤は緑より出にくく、発展に期待できます。発展せずに終わることもあります。前兆なしで突然出る演出も当たります。</p><h3>演出</h3>'+fxRows.map(e=>'<div class="row"><span>'+e.label+'</span><b>'+(e.id==='voice'?'ひみつ':e.chance===1?'かくてい！':'あたり '+(Math.round((e.displayChance??e.chance)*1000)/10)+'%')+'</b></div>').join('')+
+  '<h3 style="margin-top:24px">色の前兆から 普通のリーチ</h3>'+
+  '<div style="font-size:18px;margin:12px 0">大群などに発展せず、色の前兆から普通のリーチになった時の確率です。</div>'+[...NORMAL_REACH].reverse().map(r=>'<div class="row"><span><img src="'+r.symbol.src+'" style="height:58px;width:58px;object-fit:contain;vertical-align:middle" alt="'+r.label+'"> '+r.label+' が 2つそろう</span><b>あたり '+Math.round(r.chance*100)+'%</b></div>').join('')+
+  '<h3 style="margin-top:24px">小役</h3><div class="row"><span>こあたり</span><b>コイン +2</b></div><div class="row"><span>リプレイ</span><b>つぎ むりょう</b></div>';
+document.querySelector('#fxclose').onclick=()=>document.querySelector('#fxov').classList.remove('show');
+window.__slotModel={FX,NORMAL_REACH,PATHS,BIG_P,spinPlan,spinFinals,missMass};
 
 /* opts:{preview,forceBig,forceMissType,forceFx} … devパネルからの強制プレビュー用。
    通常のレバー操作は引数なし(=opts={})で今まで通り動く。 */
@@ -530,11 +626,14 @@ function pullLever(opts){
     const nc=document.getElementById('nocoin'); nc.classList.remove('go'); void nc.offsetWidth; nc.classList.add('go'); setTimeout(()=>nc.classList.remove('go'),1300);
     return;
   }
+  reelDark(['r0','r1','r2'],false);
+  document.querySelector('#dark').classList.remove('on');
   spinning=true;
+  if(!preview)countPlay();
   if(preview){ /* プレビューはコインを使わない */ }
   else if(usingReplay){ replayPending=false; $('status').classList.remove('replayglow'); }
   else if(C){ C.spendCoin(); }
-  $('machine').classList.remove('excited');
+  $('machine').classList.remove('excited','lamp-green','lamp-red','pre-green','pre-red','gold-frame');
   $('tobira').style.display='none';
   $('lever').classList.add('pulled'); setTimeout(()=>$('lever').classList.remove('pulled'),300);
   warmKyuin();   /* レバー音は予告が決まってから鳴らす(キュインの時はレバー音なし) */
@@ -543,50 +642,29 @@ function pullLever(opts){
   /* --- 抽選(モック。本番はWorkersの結果を受け取るだけにする): 大当たり(1/100)のみ。それ以外はハズレ --- */
   const big = preview ? !!opts.forceBig : (C ? C.drawPriority() : (Math.random()<0.01));
 
-  /* --- ハズレの中の細目抽選: 小当たり/リプレイ/消灯ガセ/魚群ガセ/カットインガセ/ふつうのハズレ --- */
-  let missType='normal';
+  let plan=spinPlan(big);
   if(preview){
-    if(!big && opts.forceMissType) missType = opts.forceMissType;
-  } else if(!big){
-    let t=Math.random();
-    if((t-=MISS_SMALLWIN_P)<0) missType='small';
-    else if((t-=MISS_REPLAY_P)<0) missType='replay';
-    else if((t-=MISS_BLACK1_P)<0) missType='blackout1';
-    else if((t-=MISS_BLACK2_P)<0) missType='blackout2';
-    else if((t-=MISS_GYOGUN_P)<0) missType='gyogun';
-    else if((t-=MISS_CUTIN_P)<0) missType='cutin';
+    if(opts.forceMissType)plan={big:false,fx:['small','replay','normal'].includes(opts.forceMissType)?null:opts.forceMissType,missType:opts.forceMissType};
+    if(opts.forcePath){const path=PATHS.find(p=>p.id===opts.forcePath);if(!path)throw Error('unknown path');plan={...path,big,missType:'normal',symbol:path.symbol||STD};}
+    if(opts.forceFx){plan={big,fx:opts.forceFx,prelude:opts.forcePrelude||null,normalReach:false,missType:'normal',symbol:STD};}
+    if(opts.forceSymbol){plan.symbol=ALL.find(s=>s.id===opts.forceSymbol)||STD;plan.normalReach=!plan.fx;}
   }
-
-  /* --- 予告演出: キュイン/レバー無反応は大当たり確定。魚群/カットイン/消灯1・2はガセあり。🎁率は❔ボタンの表と一致させること --- */
-  let fx=null;
-  if(preview && opts.forceFx){ fx={id:opts.forceFx}; }
-  else if(big){ let t=Math.random(); for(const e of FX){ if((t-=e.w)<0){ fx=e; break; } } fx=fx||FX[FX.length-1]; }
-  else if(missType==='blackout1'){ fx={id:'blackout1'}; }
-  else if(missType==='blackout2'){ fx={id:'blackout2'}; }
-  else if(missType==='gyogun'){ fx={id:'gyogun'}; }
-  else if(missType==='cutin'){ fx={id:'cutin'}; }
+  const missType=plan.missType;
+  if(opts.forceFxList)plan={big,fx:opts.forceFxList[0]||null,fxIds:opts.forceFxList,prelude:opts.forcePrelude||null,symbol:STD,missType:'normal'};
+  const fxIds=plan.fxIds||(plan.fx?[plan.fx]:[]);
+  const hasFx=id=>fxIds.includes(id);
+  const fx=plan.fx?{id:plan.fx}:null;
+  if(opts.forceSound || (!hasFx('kyuin') && !plan.prelude && !['small','replay'].includes(plan.missType) && Math.random()<.12))plan.soundPrelude=true;
+  if(plan.prelude)plan.preludeSurface=opts.forceSurface || (Math.random()<.5?'reel':'lamp');
+  window.__lastSlotPlan={...plan,preview};
   /* レバーを引いた瞬間の音: キュイン当たり=録音の「キュイン」だけ(通常のレバー音なし) / それ以外=ふわっ */
-  if(fx && fx.id==='kyuin'){ sndKyuinSample(); } else { sndLever(); }
+  if(hasFx('kyuin')){ sndKyuinSample(); } else { sndLever(); }
 
-  let finals;
-  if(big) finals=[STD,STD,STD];
-  else if(missType==='small') finals=[COIN,COIN,COIN];
-  else if(missType==='replay') finals=[REPLAY,REPLAY,REPLAY];
-  else if(missType==='gyogun' || missType==='cutin'){
-    /* 魚群/カットインのガセは、ただのハズレにせず「標準・標準・×」のリーチ目で刺す */
-    finals=[STD,STD,VARIANTS[Math.floor(Math.random()*VARIANTS.length)]];
-  }
-  else {
-    /* はずれ目: 3つ揃いに絶対ならない組み合わせ。2割で「標準・標準・×」のリーチ */
-    if(Math.random()<0.2){ finals=[STD,STD,VARIANTS[Math.floor(Math.random()*VARIANTS.length)]]; }
-    else { const a=()=>ALL[Math.floor(Math.random()*ALL.length)]; finals=[a(),a(),a()];
-      if(finals[0].id===finals[1].id && finals[1].id===finals[2].id) finals[2]=(finals[0].id==='std'?VARIANTS[0]:STD); }
-  }
-
+  const finals=spinFinals(plan);
   const reels=['r0','r1','r2'];
   /* レバー遅延演出: 引いてもリールがしばらく動かない(無音の間=違和感がアツい) */
-  const delay0 = (fx && fx.id==='delay') ? 1400 : 0;
-  if(fx && fx.id==='delay'){
+  const delay0 = (hasFx('delay')) ? 1400 : 0;
+  if(hasFx('delay')){
     /* 2026-08-20: 無反応の後、中→右→左の順にバラバラに動き出す。左右は逆回転(見た目の違和感を強める) */
     const staggered=[{id:'r1',off:0,rev:false},{id:'r2',off:250,rev:true},{id:'r0',off:500,rev:true}];
     staggered.forEach(o=>{
@@ -601,45 +679,57 @@ function pullLever(opts){
       reels.forEach(id=>{ buildStrip($(id).querySelector('.strip')); $(id).classList.add('spin'); });
     }, delay0);
   }
+  if(plan.prelude){
+    setTimeout(()=>{$('machine').classList.add((plan.preludeSurface==='lamp'?'lamp-':'pre-')+plan.prelude);},delay0+650);
+  }
+  if(plan.soundPrelude)setTimeout(()=>{tone(660,0,.08,'sine',.035);tone(880,.10,.09,'sine',.025);},650);
+  if(hasFx('goldframe'))setTimeout(()=>{$('machine').classList.add('gold-frame');},1500);
+  if(hasFx('reverse'))setTimeout(()=>{$('r2').classList.add('rev');},1500);
+  if(hasFx('restart')){
+    setTimeout(()=>{reels.forEach(id=>$(id).querySelector('.strip').style.animationPlayState='paused');},1500);
+    setTimeout(()=>{reels.forEach(id=>$(id).querySelector('.strip').style.animationPlayState='');sndLever();},1950);
+  }
   /* キュイン演出: 回転が始まって少ししてから短く鋭く */
   /* キュイン: レバーを引いた瞬間に鳴らす(録音サンプル) */
-  if(fx && fx.id==='kyuin'){ $('machine').classList.add('excited'); }
+  if(hasFx('kyuin')){ $('machine').classList.add('excited'); }
   /* 魚群演出: ばつべーの大群が画面を横断 */
-  if(fx && fx.id==='gyogun'){ setTimeout(()=>{ runGyogun(); }, delay0+1500); }
+  if(hasFx('gyogun')){ setTimeout(()=>{ runGyogun(); }, delay0+1500); }
   /* カットイン演出: ばつべーがドーンと画面に出る */
-  if(fx && fx.id==='cutin'){ setTimeout(()=>{ runCutin(); }, delay0+1800); }
+  if(hasFx('cutin')){ setTimeout(()=>{ runCutin(); }, delay0+1800); }
   /* ひみつ「ばつべーの声」: 回転中にちょこっと跳ねる(大当たり確定・表では明かさない) */
-  if(fx && fx.id==='voice'){ setTimeout(()=>{ runBatsubeiVoice(); $('machine').classList.add('excited'); }, delay0+650); }
+  if(hasFx('voice')){ setTimeout(()=>{ runBatsubeiVoice(); $('machine').classList.add('excited'); }, delay0+650); }
   /* 消灯1: 第1リールだけ真っ暗→ドンッと復帰(期待度5%) */
-  if(fx && fx.id==='blackout1'){
+  if(hasFx('blackout1') && !hasFx('blackout2')){
     setTimeout(()=>{ reelDark(['r0'],true); }, delay0+2000);
     setTimeout(()=>{ reelDark(['r0'],false); sndRelight(1); }, delay0+2900);
   }
   /* 消灯2: 第1+第2リールが真っ暗→ドンッと復帰(期待度20%) */
-  if(fx && fx.id==='blackout2'){
+  if(hasFx('blackout2')){
     setTimeout(()=>{ reelDark(['r0','r1'],true); }, delay0+2000);
     setTimeout(()=>{ reelDark(['r0','r1'],false); sndRelight(2); $('machine').classList.add('excited'); }, delay0+2900);
   }
   /* 消灯3: 画面ぜんぶ+全リール真っ暗。3秒間まったくの無音→ドンッと復帰+筐体が光る(大当たり確定) */
-  if(fx && fx.id==='blackout3'){
+  if(hasFx('blackout3')){
     /* 消灯3=リール3つだけ消す(画面全体は暗くしない。たけろう指示 8/19) */
-    setTimeout(()=>{ reelDark(['r0','r1','r2'],true); }, delay0+2000);
+    setTimeout(()=>{ reelDark(['r0','r1','r2'],true,3000); }, delay0+2000);
     setTimeout(()=>{ reelDark(['r0','r1','r2'],false); sndRelight(3); $('machine').classList.add('excited'); }, delay0+5000);
   }
   /* リールはたっぷり回す(レバー→全停止で約5秒。リーチはさらに引っぱる。消灯3は3秒静止ぶん最長のリーチ幅を使う) */
   const reach = finals[0].id===finals[1].id;
-  const times = [2200, 3500, reach? 6200 : 4800].map(t=>t+delay0);
+  const times = [2200, 3500, (missType==='small' || missType==='replay') ? 3750 : reach ? 6200 : 4800].map(t=>t+delay0);
   times.forEach((t,i)=>setTimeout(()=>{
     const r=$(reels[i]); const wasRev=r.classList.contains('rev');
     r.classList.remove('spin'); r.classList.remove('rev');
+    clearExpiredDark();
     showSymbol(reels[i], finals[i]);
     r.classList.add('stopbounce'); setTimeout(()=>r.classList.remove('stopbounce'),350);
     if(wasRev) sndStopRev(); else sndStop();
-    if(reach && i===1){ $('machine').classList.add('excited'); }
+    if(reach && !['small','replay'].includes(missType) && i===1){ $('machine').classList.add('excited'); }
     if(i===2) setTimeout(judge, 300);
   }, t));
 
   function judge(){
+    reelDark(['r0','r1','r2'],false);
     spinning=false;
     if(big){
       $('machine').classList.add('excited');
@@ -647,7 +737,7 @@ function pullLever(opts){
       /* 2026-09-13 たけろう設計: 大当たり=🔑鍵を手に入れる(鍵がくるくる回ってポケットへ)。宝箱はトップで開ける。
          dev板(家のWi-Fi内)でも通しで見られるように、プレビューでも鍵を1本渡す */
       $('msg').innerHTML='<span class="big">🎉 大あたり!! 🔑 かぎを 手に入れた!</span>';
-      if(C){ C.sndKeyGet(); C.addKeys(1); C.keyFly(3, ()=>{ $('tobira').style.display='block'; }); }
+      if(C && !preview){ C.sndKeyGet(); C.addKeys(1); C.keyFly(3, ()=>{ $('tobira').style.display='block'; }); }
       else { $('tobira').style.display='block'; }
       if(!preview) refresh();
     } else if(missType==='small'){
@@ -668,7 +758,8 @@ function pullLever(opts){
     }
   }
 }
-$('lever').onclick = pullLever;
+$('lever').onclick = ()=>pullLever();
+window.__slotPreview=opts=>pullLever({...opts,preview:true});
 document.getElementById('openchest').onclick = ()=>{
   $('tobira').style.display='none';
   C.showTreasurePicker({ onPick:()=>sndKyuin(), onReveal:()=>sndBig() });
@@ -689,6 +780,15 @@ function confetti(){ const cols=['#e84898','#5fd6c4','#ffd54f','#fff'];
 const DEV_PREVIEW_ENABLED = (['localhost','127.0.0.1'].includes(location.hostname) || /^192\.168\./.test(location.hostname)) && /[?&]dev=1/.test(location.search);
 if(DEV_PREVIEW_ENABLED){
   const DEV_BTNS=[
+    {k:'green', label:'緑→普通リーチ'},
+    {k:'red', label:'赤→普通リーチ'},
+    {k:'develop',label:'色→大群へ発展'},
+    {k:'lampgreen',label:'緑ランプ前兆'},
+    {k:'lampred',label:'赤ランプ前兆'},
+    {k:'softchime',label:'やわらかい二音（前兆）'},
+    {k:'goldframe',label:'金の枠'},
+    {k:'reverse',label:'逆回転'},
+    {k:'restart',label:'再始動'},
     {k:'kyuin',    label:'✨キュイン'},
     {k:'gyogun',   label:'🐰魚群'},
     {k:'lever',    label:'🐢レバー'},
@@ -703,20 +803,26 @@ if(DEV_PREVIEW_ENABLED){
     {k:'miss',     label:'❌はずれ'}
   ];
   const panel=document.createElement('div'); panel.id='devpanel';
-  panel.innerHTML='<div class="devtitle">🛠 dev v2.2</div>'+DEV_BTNS.map(b=>'<button data-k="'+b.k+'">'+b.label+'</button>').join('');
+  panel.innerHTML='<button type="button" id="devfold" style="grid-column:1/-1">演出板をたたむ</button>'+DEV_BTNS.map(b=>'<button data-k="'+b.k+'">'+b.label+'</button>').join('');
   document.body.appendChild(panel);
+  document.querySelector('#devfold').onclick=()=>{const folded=panel.classList.toggle('folded');document.querySelector('#devfold').textContent=folded?'演出板をひらく':'演出板をたたむ';};
   function devForce(kind){
     if(spinning) return;
     const opts={preview:true};
     switch(kind){
+      case 'green': case 'red': {const r=NORMAL_REACH[Math.floor(Math.random()*3)];opts.forceBig=Math.random()<r.chance;opts.forcePath=kind+'-'+r.symbol.id;break;}
+      case 'lampgreen':case 'lampred':{const color=kind==='lampgreen'?'green':'red';opts.forceBig=Math.random()<.40;opts.forcePath=color+'-gyogun';opts.forceSurface='lamp';break;}
+      case 'develop':opts.forceBig=Math.random()<.40;opts.forcePath='red-gyogun';break;
+      case 'softchime':opts.forceBig=false;opts.forceMissType='normal';opts.forceSound=true;break;
+      case 'goldframe':case 'reverse':case 'restart':{const path=PATHS.find(p=>p.fx===kind&&!p.prelude);const chance=.01*path.w/(.01*path.w+.99*path.missP);opts.forceBig=Math.random()<chance;opts.forcePath=path.id;break;}
       case 'kyuin':     opts.forceBig=true;  opts.forceFx='kyuin'; break;
       case 'lever':     opts.forceBig=true;  opts.forceFx='delay'; break;
       case 'blackout3': opts.forceBig=true;  opts.forceFx='blackout3'; break;
       case 'voice':     opts.forceBig=true;  opts.forceFx='voice'; break;
-      case 'gyogun':    { const win=Math.random()<0.5; opts.forceBig=win; if(win) opts.forceFx='gyogun'; else opts.forceMissType='gyogun'; break; }
-      case 'cutin':     { const win=Math.random()<0.5; opts.forceBig=win; if(win) opts.forceFx='cutin'; else opts.forceMissType='cutin'; break; }
-      case 'blackout1': { const win=Math.random()<0.5; opts.forceBig=win; if(win) opts.forceFx='blackout1'; else opts.forceMissType='blackout1'; break; }
-      case 'blackout2': { const win=Math.random()<0.5; opts.forceBig=win; if(win) opts.forceFx='blackout2'; else opts.forceMissType='blackout2'; break; }
+      case 'gyogun':case 'cutin':case 'blackout1':case 'blackout2':{
+        const path=PATHS.find(p=>p.fx===kind&&!p.prelude);const chance=.01*path.w/(.01*path.w+.99*path.missP);
+        opts.forceBig=Math.random()<chance;opts.forcePath=path.id;break;
+      }
       case 'small':     opts.forceBig=false; opts.forceMissType='small'; break;
       case 'replay':    opts.forceBig=false; opts.forceMissType='replay'; break;
       case 'big':       opts.forceBig=true; break; /* 演出はランダム抽選のまま(ふつうの大当たり体験) */
