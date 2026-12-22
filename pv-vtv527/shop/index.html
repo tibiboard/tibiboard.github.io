@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ちびボードのお店｜30キー分割キーボード tibiboard30</title>
-<script src="data/商品リスト.js?v=20261210-no006b"></script>
+<script src="data/商品リスト.js?v=20261223-shown"></script>
 <script src="data/おしらせ.js?v=20261111-app112"></script>
 <script src="data/うさぎ図鑑.js?v=20261019r1"></script>
 <script src="../asobi_common.js?v=20261019r1"></script>
@@ -462,7 +462,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <link rel="stylesheet" href="shop-accessibility.css?v=20261019r1">
 <link rel="stylesheet" href="shop-theme.css?v=20261123-tags"><!-- 2026-10-06 お店の色(全ページ共通)。この行を消すと元の色 -->
 <script src="paint-state.js?v=20261019r1"></script>
-<link rel="stylesheet" href="sample.css?v=20261019r1">
+<link rel="stylesheet" href="sample.css?v=20261223-light">
 <link rel="stylesheet" href="fish.css?v=20261019r1">
 <link rel="stylesheet" href="metal-buttons.css?v=20261020-transparent-seo">
 <link rel="stylesheet" href="song-videos.css?v=20261019r1">
@@ -470,7 +470,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <link rel="stylesheet" href="home-sections.css?v=20261019r1">
 <link rel="stylesheet" href="home-density.css?v=20261019-release1">
 <link rel="stylesheet" href="home-header.css?v=20261019-release1">
-<link rel="stylesheet" href="home-plates.css?v=20261020-pc-intro2x">
+<link rel="stylesheet" href="home-plates.css?v=20261223-light">
 <meta name="description" content="手づくりの30キー分割キーボード、tibiboard30の公式ショップ。Bluetooth・USB接続と左手の振動機能を備え、シカク・マルの形や、Z・Clearなどのモデルを製作しています。商品写真、仕様、使い方・ビルドガイドをご覧いただけます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
@@ -923,7 +923,7 @@ window.TIBI_STOCK_APPLY = data => {
     if(baseId)i.stockBaseId=baseId;
     const matches=p && ((baseId && baseId===p.item_id)||(no==='No.002'&&p.item_id===163893081));
     const launchTime=Date.parse(i.launchAt||'');const timeReady=!Number.isFinite(launchTime)||Date.now()>=launchTime;
-    if(i.launchGate)i.launchVisible=Boolean((timeReady||i.previewNow)&&matches&&((data.fresh&&p.state==='available')||(p.state==='sold'&&p.sale_price)));
+    if(i.launchGate)i.launchVisible=Boolean((timeReady||i.previewNow)&&matches&&((data.fresh&&p.state==='available')||p.listed||(p.state==='sold'&&p.sale_price)));
     i.stockCheckPending=i.state==='いる'&&((!timeReady&&!i.previewNow)||!data.fresh||!matches||p.state!=='available');
     if(matches&&p.state==='sold'){
       if(i.state==='いる'&&!p.sale_price){i.price=Math.max(0,i.price-PP.assembly);i.priceBasis='最低価格';i.saleKind='';}
@@ -1253,6 +1253,6 @@ try {
 </script>
 <script src="paint-intro.js?v=20261019r1"></script>
 <script src="fish.js?v=20261019r1"></script>
-<script defer src="stock-status.js?v=20261111-scheduled"></script>
+<script defer src="stock-status.js?v=20261223-keyless"></script>
 </body>
 </html>

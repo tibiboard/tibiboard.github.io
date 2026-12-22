@@ -52,7 +52,7 @@ html[data-paint="black"] #paint-surface { filter:invert(1) brightness(1.35); }
 .song-poster-art {
   width: 100%;
   aspect-ratio: 1;
-  background: url("assets/song/song-player-source.png") center center / 195.122% auto no-repeat;
+  background: url("assets/song/song-player-source.webp") center center / 195.122% auto no-repeat;
 }
 @media (max-width: 640px) {
   .song-poster { flex-basis: 240px; width: min(240px, 76vw); }

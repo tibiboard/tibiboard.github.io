@@ -16,8 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@tibiboard">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>This one — tibiboard shop</title>
-<script src="data/商品リスト.js?v=20261210-no006b"></script>
+<title>tibiboard30 — tibiboard shop</title>
+<script src="data/商品リスト.js?v=20261223-shown"></script>
+<script src="data/商品英語_C.js?v=20261223"></script>
 <script src="../asobi_common.js?v=20261019r1"></script>
 <style>
 :root{
@@ -117,7 +118,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </head>
 <body>
 
-<div class="band"><a class="sf" href="index_en.html?in=1" style="text-decoration:none;cursor:pointer;margin-left:0;background:none;padding:0" title="Back to the shop"><img src="icons/logo_chibo.png" alt="tibiboard" style="height:1.2em;vertical-align:middle;display:block"></a><h1 id="pgtitle">This one</h1><a class="lang" href="商品.html" style="margin-left:0;background:#fff;color:var(--pink-deep);padding:2px 14px;border-radius:999px;font-size:17px;font-weight:900;text-decoration:none">日本語</a><a href="index_en.html?in=1">◀ Back to the shop</a></div>
+<div class="band"><a class="sf" href="index_en.html?in=1" style="text-decoration:none;cursor:pointer;margin-left:0;background:none;padding:0" title="Back to the shop"><img src="icons/logo_chibo.png" alt="tibiboard" style="height:1.2em;vertical-align:middle;display:block"></a><h1 id="pgtitle">tibiboard30</h1><a class="lang" href="商品.html" style="margin-left:0;background:#fff;color:var(--pink-deep);padding:2px 14px;border-radius:999px;font-size:17px;font-weight:900;text-decoration:none">日本語</a><a href="index_en.html?in=1">◀ Back to the shop</a></div>
 <section><div id="detail"></div></section>
 <footer>tibiboard — a bunny, and handmade keyboards.<br>X <b>@tibiboard</b> / Giteki 211-220207 / <a href="詳しく_en.html" style="color:#ffd0e5">Specs &amp; notes</a></footer>
 
@@ -198,8 +199,8 @@ if(it?.base==='canaria_20261117'){CUTS[0].label='45° angle';CUTS[1].label='Fron
 if(it?.base==='z_maru_black_20261125') CUTS.splice(0,CUTS.length,...["Angled view", "Top view", "Front view", "Nameplate", "Bottom case", "Opposite angle"].map((label,index)=>({n:index+1,label,size:''})));
 if(it?.keycaps){CUTS.push({n:6,label:'Additional photo',size:''},{n:7,label:'Other keycap option',size:''});}
 if(it && (it.state==='いる' || SOLD)){
-  document.getElementById('pgtitle').textContent = it.name;
-  document.title = `${it.name} — tibiboard shop`;
+  document.getElementById('pgtitle').textContent = shopEnName(it.name);
+  document.title = `${shopEnName(it.name)} — tibiboard shop`;
   const main = slot(it.base?it.base+'_1.webp':'', it.name+' '+CUTS[0].label, CUTS[0].size, '4/3');  /* 2026-10-30 たけろう「写真が見切れる」: 写真は横長(4:3)なので枠も4:3に */
   const th = CUTS.slice(1).map(c=>slot(it.base?`${it.base}_${c.n}.webp`:'', c.label, c.size, '4/3')).join('');
   document.getElementById('detail').innerHTML = `
@@ -211,9 +212,9 @@ if(it && (it.state==='いる' || SOLD)){
         ${tagsHtml(it)}${it.keycaps?'<div class="tags big"><span class="tg keycap-choice">Keycap choice</span></div>':''}
       </div>
       <div>
-        <h3>${it.name}</h3>
-        ${SOLD && val(it.color)===TODO ? '' : `<div class="col">Colors: ${val(it.color)}</div>`}
-        ${SOLD && val(it.story)===TODO ? '' : `<div class="story">${val(it.story)}</div>`}
+        <h3>${shopEnName(it.name)}</h3>
+        ${SOLD && val(it.color)===TODO ? '' : `<div class="col">Colors: ${shopEnName(val(it.color))}</div>`}
+        ${SOLD && val(it.story)===TODO ? '' : `<div class="story">${shopEn(val(it.story))}</div>`}
         ${it.state==='いる' ? (()=>{ const PP = window.PRICE_PARTS || {assembly:5000, set:7000}; /* 2026-10-09 アストラ指摘: 日本語と同じ出し方(全部入りを大きく・内訳は足し算) */
           return `<div class="price">${yen(it.price-PP.assembly)}〜 <small>Kit (tax and shipping within Japan included)</small></div>
         <div class="price-parts"><div>Kit <b>${yen(it.price-PP.assembly)}</b></div><div>+ Assembly <b>${yen(PP.assembly)}</b></div><div>+ Switches &amp; keycaps <b>${yen(PP.set)}</b></div></div>
@@ -267,6 +268,6 @@ if(it && (it.state==='いる' || SOLD)){
  };
 })();
 </script>
-<script defer src="stock-status.js?v=20261125-no005"></script>
+<script defer src="stock-status.js?v=20261223-keyless"></script>
 </body>
 </html>

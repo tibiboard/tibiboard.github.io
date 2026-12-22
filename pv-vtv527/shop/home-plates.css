@@ -1,5 +1,5 @@
 /* Approved app photograph/font, 30% brighter metal, subtle pale-edged lettering. */
-@font-face{font-family:ShopPlateKana;src:url('assets/plate-sample/MPLUSRounded1c-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:ShopPlateKana;src:url('assets/plate-sample/MPLUSRounded1c-Black-sub.woff2') format('woff2');font-weight:900;font-display:swap}
 #world .shop-metal.app-metal,
 #world #asobi-sec .ab-go.shop-metal.app-metal,
 #world #asobi-sec .ab-game .ab-go.shop-metal.app-metal,
